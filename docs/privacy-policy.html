@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — liv.life</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f9fc;
+      --card: #ffffff;
+      --text: #1c1e26;
+      --muted: #5a6070;
+      --accent: #3b5bdb;
+      --border: #dfe3ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111318;
+        --card: #1a1d24;
+        --text: #eef0f5;
+        --muted: #a6adbe;
+        --accent: #8ea6ff;
+        --border: #2c313d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); }
+    p, li { color: var(--text); }
+    .meta { color: var(--muted); font-size: 0.92rem; }
+    a { color: var(--accent); }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    .pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="pill">liv.life • Android (com.varun.livlife)</span>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: January 1, 2027 • App version: 3.7.0 • Developer: Varun (liv.life)</p>
+
+    <div class="card">
+      <h2>1. Summary</h2>
+      <p><strong>liv.life</strong> is designed to be offline-first and privacy-respecting. You can use core features—Today, Planner, Study, Money, Goals, Habits, Logbook, and Private Journal—completely offline without creating an account. There are no ads, no third-party ad trackers, and zero SMS permissions.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Local On-Device Storage</h2>
+      <p>Your personal data (tasks, calendar events, notes, media logs, study tracks, habits, goals, financial ledger entries, and Private Journal entries) is stored locally on your device inside an app-private SQLite/Room database. Private Journal lock PIN hashes and optional user-supplied API keys are stored using Android Keystore / EncryptedSharedPreferences and are strictly excluded from JSON backups and cloud sync.</p>
+      <p>If the app encounters an unexpected crash, a diagnostic stack trace is saved locally on your device (<code>filesDir/last_crash.txt</code>) and is never uploaded automatically.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Optional Account &amp; Cloud Sync (Firebase)</h2>
+      <p>Signing in with Google (or an email/password reviewer/test account) is strictly optional. If you sign in to use collaborative features, Google Firebase Authentication and Cloud Firestore store only the data needed to power those features:</p>
+      <ul>
+        <li>Account profile (display name, email address, optional profile photo URL, and unique <code>@userId</code> handle).</li>
+        <li>Friends, friend requests, friend groups, presence status (optional; controllable via <em>Show My Online Status</em>), and typing indicators.</li>
+        <li>Direct chat messages, group chat messages, shared event invites/RSVPs, Trips (boards, chat, packing checklists, trip expenses), and explicitly shared To-Do Lists, Notes, and Logbook watchlists.</li>
+        <li>Firebase Cloud Messaging (FCM) device registration tokens stored privately under your account to deliver push notifications.</li>
+      </ul>
+      <p><strong>What is never synced to Firestore:</strong> Your personal Money ledger, bank balances, Private Journal entries, study progress, and personal unshared notes/tasks stay strictly on your device.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Push Notifications (FCM + Cloudflare Worker Relay)</h2>
+      <p>When push notifications are enabled for collaborative events (messages, group invites, or shared list/event updates), your device sends a minimal event payload authenticated with your Firebase ID token to a stateless Cloudflare Worker relay. The relay verifies your identity, looks up recipient FCM device tokens directly from Firestore using restricted server credentials, and forwards the notification via Firebase Cloud Messaging (HTTP v1). No message contents or personal financial/health data are stored on the relay.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Zero SMS Permissions</h2>
+      <p>liv.life does <strong>not</strong> request or read SMS permissions (<code>READ_SMS</code> / <code>RECEIVE_SMS</code>). Personal finance tracking is 100% manual or user-initiated.</p>
+    </div>
+
+    <div class="card">
+      <h2>6. Optional Android Health Connect</h2>
+      <p>If you explicitly grant Health Connect permissions, liv.life reads selected wellness summaries (such as steps, sleep duration, or activity totals) strictly on-device to display personal trends inside <em>Life › Review</em>. Health Connect data is never sold, used for advertising, transferred to cloud servers, or shared with third parties.</p>
+    </div>
+
+    <div class="card">
+      <h2>7. Strict BYOK-Only Online AI</h2>
+      <p>By default, liv.life runs in <strong>Offline / Local</strong> mode using deterministic on-device rules with zero bundled developer AI keys.</p>
+      <p>If you voluntarily enable <strong>Bring Your Own Key (BYOK)</strong> AI and paste your own personal API key (Google Gemini, Anthropic Claude, or OpenAI ChatGPT), prompts are sent <strong>directly from your device</strong> to the AI provider you selected using your personal key. They never pass through developer-operated servers. Please review the privacy policy of your chosen AI provider before enabling cloud AI.</p>
+    </div>
+
+    <div class="card">
+      <h2>8. Media Catalog Lookups</h2>
+      <p>When you search for movies, TV shows, books, or video games inside Logbook, your search query is sent directly to the respective catalog APIs:</p>
+      <ul>
+        <li><strong>TMDB</strong> (movies and TV metadata — not endorsed or certified by TMDB)</li>
+        <li><strong>Open Library</strong> (with custom <code>User-Agent: liv.life/3.7.0 (Android)</code>) and <strong>Google Books</strong></li>
+        <li><strong>RAWG Video Games Database</strong> (<a href="https://rawg.io" rel="noopener noreferrer">rawg.io</a>)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>9. Data Retention &amp; Account Deletion</h2>
+      <p>You can delete your cloud account and associated collaborative data at any time directly inside the app under <strong>Accounts &amp; Privacy → My Account → Delete Account &amp; Data</strong>, with an option to also wipe all local device data. You can also view full deletion instructions on our <a href="delete-account.html">Account Deletion Policy</a> page.</p>
+    </div>
+
+    <div class="card">
+      <h2>10. Contact</h2>
+      <p>If you have privacy questions or data deletion requests, please open an issue on the public repository or contact the developer via the support email listed on the Google Play Store listing for <strong>liv.life</strong>.</p>
+    </div>
+  </main>
+</body>
+</html>

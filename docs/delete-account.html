@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Data — liv.life</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f9fc;
+      --card: #ffffff;
+      --text: #1c1e26;
+      --muted: #5a6070;
+      --accent: #3b5bdb;
+      --danger: #b3261e;
+      --border: #dfe3ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111318;
+        --card: #1a1d24;
+        --text: #eef0f5;
+        --muted: #a6adbe;
+        --accent: #8ea6ff;
+        --danger: #f2b8b5;
+        --border: #2c313d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); }
+    h2.danger { color: var(--danger); }
+    .meta { color: var(--muted); font-size: 0.92rem; }
+    ol, ul { padding-left: 20px; margin: 8px 0 0; }
+    a { color: var(--accent); }
+    .pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="pill">liv.life • Android (com.varun.livlife)</span>
+    <h1>Account &amp; Data Deletion</h1>
+    <p class="meta">Applies to all optional Firebase accounts created in <strong>liv.life</strong> (v3.7.0+)</p>
+
+    <div class="card">
+      <h2>Option 1: Delete Directly Inside the App (Recommended)</h2>
+      <p>You can permanently delete your liv.life cloud account immediately from inside the app:</p>
+      <ol>
+        <li>Open <strong>liv.life</strong> and make sure you are signed in.</li>
+        <li>Tap your profile avatar on the top-right of the <strong>Today</strong> tab to open <strong>Accounts &amp; Privacy</strong>.</li>
+        <li>Under <strong>My Account</strong>, tap <strong>Delete Account &amp; Data</strong>.</li>
+        <li>Optional: Check <strong>Also erase all local data on this device</strong> if you want your offline tasks, notes, study tracks, finances, habits, goals, journal, and media logs wiped as well.</li>
+        <li>Type <code>DELETE</code> to confirm and tap <strong>Delete Permanently</strong>.</li>
+      </ol>
+      <p class="meta">For security, Firebase may ask you to sign in again if your session is old. Simply re-authenticate and confirm deletion.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="danger">What Is Permanently Deleted</h2>
+      <ul>
+        <li>Your Firebase Authentication account (email/Google login link).</li>
+        <li>Your Cloud Firestore profile document, unique <code>@userId</code> handle, and online presence data.</li>
+        <li>All registered FCM push notification tokens under your account.</li>
+        <li>Your friendship links and pending friend requests.</li>
+        <li>Your membership in shared Trips, Friend Groups, Shared To-Do Lists, Shared Notes, and Shared Logbook Watchlists (or the shared documents themselves if you are the sole member).</li>
+        <li><strong>Only if checked:</strong> All local Room database records, cached notes/photos, API keys, and PIN settings stored on your device.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>What May Briefly Remain</h2>
+      <ul>
+        <li>Existing chat messages sent to another user's direct conversation or a multi-member group may remain visible to other participants with your account identifier removed, to preserve conversation history for those users.</li>
+        <li>Firebase Auth/Cloud operational logs are purged automatically on Google Firebase's standard retention schedule.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Option 2: Request Deletion Without the App</h2>
+      <p>If you have uninstalled liv.life or cannot access your device, send a deletion request from the email address associated with your account to the developer support email listed on the <strong>Google Play Store listing for liv.life</strong> with the subject line <code>liv.life Account Deletion Request</code>.</p>
+      <p>Please include your registered email address or <code>@userId</code> handle. Verified cloud account deletions are completed within <strong>7 business days</strong>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Related Policies</h2>
+      <p><a href="privacy-policy.html">Read the liv.life Privacy Policy</a></p>
+    </div>
+  </main>
+</body>
+</html>
